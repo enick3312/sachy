@@ -2,12 +2,12 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="15">
+<meta name="ect-template" content="17">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
-<meta name="description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
+<meta name="description" content="Šachový žebříček – sezóna tučňáka (prosinec 2026)">
 <meta property="og:title" content="Šachový žebříček">
-<meta property="og:description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
+<meta property="og:description" content="Šachový žebříček – sezóna tučňáka (prosinec 2026)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://enick3312.github.io/sachy/">
 <meta property="og:image" content="https://enick3312.github.io/sachy/tucnak.jpg">
@@ -50,6 +50,7 @@
   .nightbar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #f5c542, #e0702a 45%, #3b2a6b); }
   .nightbar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
                 border: 2px solid var(--card); }
+  .leader-animal { margin-left: 6px; font-size: 1.15em; }
   .reign { margin-left: 6px; font-size: .8rem; color: var(--gold); white-space: nowrap; }
   .seasonnote { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
   h2.hist { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--muted); }
@@ -190,12 +191,12 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 const ANIMAL_PHOTOS = ["medved.jpg", "vlk.jpg", "zajic.jpg", "zaba.jpg", "vcela.jpg", "motyl.jpg", "delfin.jpg", "lev.jpg", "jezek.jpg", "veverka.jpg", "jelen.jpg", "tucnak.jpg"];
 const ANIMALS = [
-  { name: "Lední medvěd", emoji: "🐻‍❄️", color: "#7fb8e6" }, { name: "Vlk", emoji: "🐺", color: "#8a9bb0" },
-  { name: "Zajíc", emoji: "🐇", color: "#9ccc65" }, { name: "Žába", emoji: "🐸", color: "#4caf50" },
-  { name: "Včela", emoji: "🐝", color: "#f5c542" }, { name: "Motýl", emoji: "🦋", color: "#e87ba4" },
-  { name: "Delfín", emoji: "🐬", color: "#2a9df4" }, { name: "Lev", emoji: "🦁", color: "#eda100" },
-  { name: "Ježek", emoji: "🦔", color: "#b07a4f" }, { name: "Veverka", emoji: "🐿️", color: "#e0702a" },
-  { name: "Jelen", emoji: "🦌", color: "#a0522d" }, { name: "Tučňák", emoji: "🐧", color: "#5b84ff" }];
+  { name: "Lední medvěd", gen: "ledního medvěda", emoji: "🐻‍❄️", color: "#7fb8e6" }, { name: "Vlk", gen: "vlka", emoji: "🐺", color: "#8a9bb0" },
+  { name: "Zajíc", gen: "zajíce", emoji: "🐇", color: "#9ccc65" }, { name: "Žába", gen: "žáby", emoji: "🐸", color: "#4caf50" },
+  { name: "Včela", gen: "včely", emoji: "🐝", color: "#f5c542" }, { name: "Motýl", gen: "motýla", emoji: "🦋", color: "#e87ba4" },
+  { name: "Delfín", gen: "delfína", emoji: "🐬", color: "#2a9df4" }, { name: "Lev", gen: "lva", emoji: "🦁", color: "#eda100" },
+  { name: "Ježek", gen: "ježka", emoji: "🦔", color: "#b07a4f" }, { name: "Veverka", gen: "veverky", emoji: "🐿️", color: "#e0702a" },
+  { name: "Jelen", gen: "jelena", emoji: "🦌", color: "#a0522d" }, { name: "Tučňák", gen: "tučňáka", emoji: "🐧", color: "#5b84ff" }];
 function seasonInfo(key) {
   const s = D.seasons.find(x => x.key === key) || { key };
   switch (D.seasonMode) {
@@ -209,7 +210,7 @@ function seasonInfo(key) {
       const month = cap(new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric" }).format(d));
       // A school/club ladder names its months after animals (same list as LadderAnimals in the app).
       const a = CLUB() ? ANIMALS[(s.part || 1) - 1] : null;
-      if (a) return { name: a.name, span: month, emoji: a.emoji, color: a.color };
+      if (a) return { name: `Sezóna ${a.gen}`, span: month, emoji: a.emoji, color: a.color };
       return { name: month, span: "", emoji: "📅", color: "#5b84ff" };
     }
     case "yearly": return { name: `Rok ${s.year}`, span: "leden – prosinec", emoji: "📅", color: "#5b84ff" };
@@ -297,6 +298,11 @@ const RING_SVG = `<svg class="ring" viewBox="0 0 24 24" role="img" aria-label="P
   <stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
   <ellipse cx="12" cy="13" rx="8.2" ry="7.2" fill="none" stroke="url(#gold)" stroke-width="3.4"/>
   <path d="M6.2 9.6 A7 6 0 0 1 12 6.6" fill="none" stroke="#fffbe0" stroke-width="1.1" stroke-linecap="round" opacity=".9"/></svg>`;
+// The leader's mark: the ring, or on a school/club ladder with animal months the current month's animal (user request).
+function LEADER() {
+  const a = CLUB() && D.seasonMode === "monthly" ? ANIMALS[(D.currentSeason % 100) - 1] : null;
+  return a ? `<span class="leader-animal" title="První místo v žebříčku">${a.emoji}</span>` : RING;
+}
 const RING = `<img class="ring-img" src="prsten-ikona.png" alt="Prsten moci" title="Prsten moci – první místo v žebříčku" onerror="this.outerHTML=RING_SVG">`;
 
 // ---------- Ladder table ----------
@@ -314,7 +320,7 @@ function viewTable() {
     const tag = p.retired ? `<span class="tag">ukončil</span>` : p.inactive ? `<span class="tag">neaktivní</span>`
       : p.provisional ? `<span class="tag new" title="Do pořadí se počítají hráči s nejméně ${D.settings.provisionalGames} ${D.settings.provisionalGames === 1 ? "partií" : "partiemi"}">je to nováček</span>` : "";
     return `<tr class="click ${rank === 1 ? "leader" : ""}" onclick="location.hash='hrac/${encodeURIComponent(p.id)}'">
-      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? RING : ""}</td>
+      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? LEADER() : ""}</td>
       <td>${esc(p.name)}${wins(p.id)}${rank === 1 ? reign(p.id) : ""}${tag}</td>
       <td class="n elo">${p.rating}${p.provisional ? "?" : ""}</td>
       <td class="n ${st ? cls(st.change) : "muted"}">${st ? signed(st.change) : "–"}</td>
@@ -726,7 +732,7 @@ function viewPlayer(id) {
   return `<a class="back" href="#zebricek">← Žebříček</a>
     <div class="card"><span class="bigelo">${p.rating}${p.provisional ? "?" : ""}</span><h2 style="font-size:1.4rem">${esc(p.name)}${wins(p.id)}</h2>
       <div class="facts">
-        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? RING : ""}</b><span>pořadí</span></div>
+        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? LEADER() : ""}</b><span>pořadí</span></div>
         <div><b>${p.games}</b><span>partie</span></div>
         <div><b>${p.wins}–${p.draws}–${p.losses}</b><span>výhry–remízy–prohry</span></div>
         <div><b>${pct} %</b><span>úspěšnost</span></div>
