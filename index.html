@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="14">
+<meta name="ect-template" content="15">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
@@ -10,7 +10,7 @@
 <meta property="og:description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://enick3312.github.io/sachy/">
-<meta property="og:image" content="https://enick3312.github.io/sachy/zima.jpg">
+<meta property="og:image" content="https://enick3312.github.io/sachy/tucnak.jpg">
 <meta property="og:image:alt" content="Šachový žebříček">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
@@ -188,6 +188,7 @@ const dateShort = d => new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month:
 const timeOf = d => new Intl.DateTimeFormat("cs-CZ", { hour: "2-digit", minute: "2-digit" }).format(d);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+const ANIMAL_PHOTOS = ["medved.jpg", "vlk.jpg", "zajic.jpg", "zaba.jpg", "vcela.jpg", "motyl.jpg", "delfin.jpg", "lev.jpg", "jezek.jpg", "veverka.jpg", "jelen.jpg", "tucnak.jpg"];
 const ANIMALS = [
   { name: "Lední medvěd", emoji: "🐻‍❄️", color: "#7fb8e6" }, { name: "Vlk", emoji: "🐺", color: "#8a9bb0" },
   { name: "Zajíc", emoji: "🐇", color: "#9ccc65" }, { name: "Žába", emoji: "🐸", color: "#4caf50" },
@@ -781,7 +782,14 @@ function seasonPhoto() {
     const m = new Date().getMonth() + 1;
     part = m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3;
   }
-  const file = SEASON_PHOTOS[part], img = new Image();
+  // A school/club ladder with animal months shows the month's animal photo (e.g. tucnak.jpg, uploaded next to
+  // index.html); without it, the season photo as usual.
+  const animal = CLUB() && D.seasonMode === "monthly" ? ANIMAL_PHOTOS[(D.currentSeason % 100) - 1] : null;
+  show(animal || SEASON_PHOTOS[part], animal ? SEASON_PHOTOS[part] : null);
+}
+function show(file, fallback) {
+  const img = new Image();
+  img.onerror = () => { if (fallback) show(fallback, null); };
   img.onload = () => {
     const h = document.querySelector("header");
     h.style.backgroundImage = `linear-gradient(90deg, rgba(12,10,9,.88) 0%, rgba(12,10,9,.55) 55%, rgba(12,10,9,.2)),
