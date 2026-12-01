@@ -1,0 +1,270 @@
+{
+  "currentSeason" : 202612,
+  "format" : 1,
+  "games" : [
+
+  ],
+  "generated" : "2026-12-01T13:36:28Z",
+  "location" : "",
+  "name" : "Šachy ZŠ Stříbrnická",
+  "players" : [
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Adam B.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "F69C0C33-5C22-4655-8A7E-16DD67C246F1",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Martin Č.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Jun Ch.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "336872E5-F66E-426C-86DB-B1F1D160260F",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Denys H.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "0946AB1A-1562-4AC4-9D82-09ACEFD4DDFB",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Štěpán K.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "341494BE-5B21-4BF3-8E10-2FD41B212CD0",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Matyáš K.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Šimon N.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Martin P.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "BA5CFAB5-C25B-4B6C-B7F3-C3B2B24D112B",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Ondřej P.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Michael T.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    },
+    {
+      "draws" : 0,
+      "form" : [
+
+      ],
+      "games" : 0,
+      "history" : [
+
+      ],
+      "id" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
+      "inactive" : false,
+      "losses" : 0,
+      "name" : "Ondřej V.",
+      "provisional" : true,
+      "rating" : 1000,
+      "retired" : false,
+      "seasons" : [
+
+      ],
+      "startRating" : 1000,
+      "wins" : 0
+    }
+  ],
+  "seasonMode" : "monthly",
+  "seasons" : [
+    {
+      "key" : 202612,
+      "part" : 12,
+      "year" : 2026
+    }
+  ],
+  "settings" : {
+    "inactiveAfterDays" : 42,
+    "maxRatedPerPairPerEvening" : 0,
+    "provisionalGames" : 5,
+    "seasonMinGames" : 5,
+    "startRating" : 1000
+  },
+  "style" : "club"
+}
