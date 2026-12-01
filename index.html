@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="ect-template" content="14">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šachový žebříček</title>
+<meta name="description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
+<meta property="og:title" content="Šachový žebříček">
+<meta property="og:description" content="Šachový žebříček – sezóna Tučňák (prosinec 2026)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enick3312.github.io/sachy/">
+<meta property="og:image" content="https://enick3312.github.io/sachy/zima.jpg">
+<meta property="og:image:alt" content="Šachový žebříček">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<style>
+  /* Always dark: black, ember orange and gold (the season colour is set from the data). */
+  :root {
+    color-scheme: dark;
+    --bg: #0c0a09; --card: #16120f; --ink: #f4ede3; --muted: #a59b90; --line: #2b241e;
+    --win: #6fd27a; --loss: #ff6b5b; --draw: #9a948c; --season: #e0702a; --chip: #231d18; --gold: #f5c542;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding: 22px 16px 14px;
+           background: linear-gradient(135deg, color-mix(in srgb, var(--season) 30%, transparent), transparent 70%); }
+  header.photo { min-height: 210px; display: flex; align-items: flex-end; padding-bottom: 18px;
+                 background-size: cover; background-position: center 45%; }
+  header.photo .wrap { width: 100%; }
+  header.photo h1 { font-size: 2.1rem; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  header.photo .meta { color: #e9dfd3; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; }
+  .meta { color: var(--muted); margin-top: 4px; font-size: .95rem; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-weight: 600;
+           font-size: .85rem; background: color-mix(in srgb, var(--season) 18%, transparent); color: var(--season); }
+  nav { display: flex; gap: 6px; padding: 10px 16px; position: sticky; top: 0; background: var(--bg); z-index: 5;
+        border-bottom: 1px solid var(--line); }
+  nav { overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { flex-shrink: 0; white-space: nowrap; }
+  .subtabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .subtabs a { padding: 5px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600;
+               font-size: .88rem; border: 1px solid var(--line); }
+  .subtabs a.on { color: var(--ink); border-color: var(--season); background: color-mix(in srgb, var(--season) 16%, transparent); }
+  .tag.owl { background: #2b2350; color: #c9b8ff; }
+  .tag.lark { background: #4a3a12; color: #ffd98a; }
+  .nightbar { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #f5c542, #e0702a 45%, #3b2a6b); }
+  .nightbar i { position: absolute; top: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
+                border: 2px solid var(--card); }
+  .reign { margin-left: 6px; font-size: .8rem; color: var(--gold); white-space: nowrap; }
+  .seasonnote { margin: 10px 0 0; font-size: .92rem; color: var(--muted); }
+  h2.hist { font-size: 1.05rem; margin: 22px 2px 10px; color: var(--muted); }
+  nav a { padding: 7px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  nav a.on { background: var(--season); color: #fff; }
+  main { padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+       padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: color-mix(in srgb, var(--season) 7%, transparent); }
+  .rank { font-weight: 800; width: 2.2em; }
+  td.rank1 { white-space: nowrap; width: auto; }
+  .rank1 { color: var(--season); }
+  .elo { font-weight: 700; }
+  .plus { color: var(--win); font-weight: 600; }
+  .lastnight { border-left: 3px solid var(--sc, var(--season)); }
+  .lastnight h2 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .lastnight h2 small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  .nightfacts { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .nightfact { background: var(--chip); border-radius: 999px; padding: 4px 11px; font-size: .9rem; }
+  .nightfact .k { color: var(--muted); }
+  .nightfact a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .minus { color: var(--loss); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+         background: var(--chip); color: var(--muted); vertical-align: 2px; }
+  .tag.new { background: color-mix(in srgb, var(--season) 18%, transparent); color: var(--season); }
+  .tag.lord { background: linear-gradient(135deg, #fff1a8, #f5c542 45%, #c8901a); color: #4a3000;
+              box-shadow: 0 0 6px rgba(245, 197, 66, .45); letter-spacing: .02em; }
+  .form { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .form i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .w { background: var(--win); } .d { background: var(--draw); } .l { background: var(--loss); }
+  .controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+              color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+  .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .evening { font-weight: 700; margin: 2px 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .game { display: grid; grid-template-columns: 3.2em 1fr auto 1fr; gap: 8px; align-items: center; padding: 7px 0;
+          border-top: 1px solid var(--line); font-size: .95rem; }
+  .game:first-of-type { border-top: 0; }
+  .game .side { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+  .game .side.left { justify-content: flex-end; text-align: right; }
+  .game .res { font-weight: 800; background: var(--chip); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  main a { color: inherit; text-decoration: none; font-weight: 600; }
+  main a:hover { text-decoration: underline; }
+  .season { border-left: 5px solid var(--sc, var(--season)); }
+  .season .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .season .title { font-size: 1.1rem; font-weight: 800; }
+  .lead { font-weight: 700; color: var(--sc, var(--season)); }
+  .facts { display: flex; gap: 22px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .facts b { display: block; font-size: 1.25rem; }
+  .facts span { color: var(--muted); font-size: .82rem; }
+  .bigelo { font-size: 2.4rem; font-weight: 800; float: right; line-height: 1; }
+  main a.back { text-decoration: none; color: var(--season); font-weight: 600; display: inline-block; margin-bottom: 10px; }
+  svg.chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .ring { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-left: 6px; filter: drop-shadow(0 0 3px rgba(255, 170, 40, .6));
+          animation: ember 2.8s ease-in-out infinite; }
+  @keyframes ember { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 170, 40, .5)); }
+                     50% { filter: drop-shadow(0 0 8px rgba(255, 120, 20, .95)); } }
+  .wins { margin-left: 6px; letter-spacing: 1px; font-size: .95em; white-space: nowrap; }
+  .ring-img { height: 1.6em; width: auto; vertical-align: -0.5em; margin-left: 6px; animation: ember 2.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .ring, .ring-img { animation: none; } }
+  tr.leader { background: linear-gradient(90deg, rgba(245, 197, 66, .18), rgba(224, 112, 42, .07) 50%, transparent 90%); }
+  tr.leader td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+  tr.leader .rank1 { color: var(--gold); text-shadow: 0 0 10px rgba(245, 197, 66, .7); }
+  svg.trend { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.trend.draw .dot, svg.trend.draw .dt { opacity: 0; animation: fadein .3s ease-out forwards; }
+  @keyframes fadein { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    svg.trend.draw .dot, svg.trend.draw .dt { animation: none; opacity: 1; }
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; }
+  .legend button { font: inherit; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+                   background: var(--chip); color: var(--ink); border: 1px solid transparent; border-radius: 999px; padding: 4px 10px; }
+  .legend button.on { border-color: var(--ink); }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 10px 16px 30px; }
+  footer button { font: inherit; color: var(--season); background: none; border: 1px solid var(--line); border-radius: 999px;
+                  padding: 5px 14px; cursor: pointer; margin-top: 8px; }
+  #qr { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #qr .box { background: #fff; color: #111; padding: 20px; border-radius: 16px; text-align: center; max-width: 90vw; }
+  #qr svg { width: 260px; height: 260px; max-width: 75vw; max-height: 75vw; }
+  .hide-sm { }
+  @media (max-width: 620px) {
+    .hide-sm { display: none; }
+    h1 { font-size: 1.4rem; }
+    td, th { padding: 8px 5px; }
+    .game { grid-template-columns: 1fr auto 1fr; }
+    .game .time { display: none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="title">Šachový žebříček</h1>
+  <div class="meta" id="meta">Načítám…</div>
+</div></header>
+<nav class="wrap" id="nav">
+  <a href="#zebricek" data-v="zebricek">Žebříček</a>
+  <a href="#novinky" data-v="novinky">Novinky</a>
+  <a href="#partie" data-v="partie">Partie</a>
+  <a href="#vyvoj" data-v="vyvoj">Vývoj</a>
+  <a href="#sezony" data-v="sezony">Sezóny</a>
+</nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap">
+  <div id="updated"></div>
+  <button id="qrbtn" hidden>QR kód pro sdílení</button>
+</footer>
+<div id="qr"><div class="box"><div id="qrimg"></div><div style="margin-top:8px">Naskenujte a sledujte žebříček</div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+"use strict";
+let D = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plural = (n, one, few, many) => n === 1 ? one : (n >= 2 && n <= 4 ? few : many);
+const partie = n => `${n} ${plural(n, "partie", "partie", "partií")}`;
+const signed = n => n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0";
+const cls = n => n > 0 ? "plus" : n < 0 ? "minus" : "muted";
+const score = x => { const w = Math.floor(x), h = x - w > 0.25; return (w === 0 && h) ? "½" : `${w}${h ? "½" : ""}`; };
+
+const QUARTERS = [
+  { name: "Jaro", emoji: "🌱", color: "#4db04f", span: y => `březen – květen ${y}` },
+  { name: "Léto", emoji: "☀️", color: "#f5ad14", span: y => `červen – srpen ${y}` },
+  { name: "Podzim", emoji: "🍂", color: "#d9661a", span: y => `září – listopad ${y}` },
+  { name: "Zima", emoji: "❄️", color: "#549eeb", span: y => `prosinec ${y} – únor ${y + 1}` },
+];
+const dateLong = d => new Intl.DateTimeFormat("cs-CZ", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+const dateShort = d => new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric" }).format(d);
+const timeOf = d => new Intl.DateTimeFormat("cs-CZ", { hour: "2-digit", minute: "2-digit" }).format(d);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const ANIMALS = [
+  { name: "Lední medvěd", emoji: "🐻‍❄️", color: "#7fb8e6" }, { name: "Vlk", emoji: "🐺", color: "#8a9bb0" },
+  { name: "Zajíc", emoji: "🐇", color: "#9ccc65" }, { name: "Žába", emoji: "🐸", color: "#4caf50" },
+  { name: "Včela", emoji: "🐝", color: "#f5c542" }, { name: "Motýl", emoji: "🦋", color: "#e87ba4" },
+  { name: "Delfín", emoji: "🐬", color: "#2a9df4" }, { name: "Lev", emoji: "🦁", color: "#eda100" },
+  { name: "Ježek", emoji: "🦔", color: "#b07a4f" }, { name: "Veverka", emoji: "🐿️", color: "#e0702a" },
+  { name: "Jelen", emoji: "🦌", color: "#a0522d" }, { name: "Tučňák", emoji: "🐧", color: "#5b84ff" }];
+function seasonInfo(key) {
+  const s = D.seasons.find(x => x.key === key) || { key };
+  switch (D.seasonMode) {
+    case "quarterly": {
+      const q = QUARTERS[s.part ?? key % 10], y = s.year ?? Math.floor(key / 10);
+      const name = (s.part ?? key % 10) === 3 ? `${q.name} ${y}/${String((y + 1) % 100).padStart(2, "0")}` : `${q.name} ${y}`;
+      return { name, span: q.span(y), emoji: q.emoji, color: q.color };
+    }
+    case "monthly": {
+      const d = new Date(s.year, (s.part || 1) - 1, 1);
+      const month = cap(new Intl.DateTimeFormat("cs-CZ", { month: "long", year: "numeric" }).format(d));
+      // A school/club ladder names its months after animals (same list as LadderAnimals in the app).
+      const a = CLUB() ? ANIMALS[(s.part || 1) - 1] : null;
+      if (a) return { name: a.name, span: month, emoji: a.emoji, color: a.color };
+      return { name: month, span: "", emoji: "📅", color: "#5b84ff" };
+    }
+    case "yearly": return { name: `Rok ${s.year}`, span: "leden – prosinec", emoji: "📅", color: "#5b84ff" };
+    default: return { name: s.name || `Sezóna ${key + 1}`, span: s.start ? `od ${dateShort(new Date(s.start))}` : "", emoji: "🏁", color: "#5b84ff" };
+  }
+}
+
+// "před 14 hodinami", "včera", "před 3 dny", … – the same style as the app.
+function relDay(iso) {
+  if (!iso) return "–";
+  const rtf = new Intl.RelativeTimeFormat("cs", { numeric: "auto" });
+  const s = (new Date(iso).getTime() - Date.now()) / 1000, a = Math.abs(s);
+  if (a < 60) return "právě teď";
+  if (a < 3600) return rtf.format(Math.round(s / 60), "minute");
+  if (a < 86400) return rtf.format(Math.round(s / 3600), "hour");
+  if (a < 7 * 86400) return rtf.format(Math.round(s / 86400), "day");
+  if (a < 30 * 86400) return rtf.format(Math.round(s / 604800), "week");
+  if (a < 365 * 86400) return rtf.format(Math.round(s / 2592000), "month");
+  return rtf.format(Math.round(s / 31536000), "year");
+}
+
+const player = id => D.players.find(p => p.id === id);
+// A school or club ladder (set in the app): no pub wording, "herní den" instead of "herní večer", no visitor counter.
+const CLUB = () => !!D && D.style === "club";
+const playerLink = id => `<a href="#hrac/${encodeURIComponent(id)}">${esc(player(id)?.name ?? "?")}</a>`;
+const formStrip = f => `<span class="form">${f.map(r => `<i class="${r === 1 ? "w" : r === 0 ? "l" : "d"}" title="${r === 1 ? "výhra" : r === 0 ? "prohra" : "remíza"}"></i>`).join("")}</span>`;
+const seasonStat = (p, key) => p.seasons.find(s => s.season === key);
+// Evening of a game: games before 6 am belong to the previous evening.
+const eveningKey = iso => { const d = new Date(new Date(iso).getTime() - 6 * 3600000); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+
+// The leader's ring: the ring photo with a transparent background (prsten-ikona.png); a drawn golden band if it isn't uploaded.
+// Little season icons for every finished season the player won (same rule as the Sezóny tab: most Elo gained with
+// enough games, ties → more games). The current season isn't decided yet.
+function seasonChamp(key) {
+  const min = D.settings.seasonMinGames;
+  const res = D.players.map(p => ({ p, st: seasonStat(p, key) })).filter(x => x.st && x.st.games >= min)
+    .sort((a, b) => (b.st.change - a.st.change) || (b.st.games - a.st.games));
+  return res.length ? res[0].p.id : null;
+}
+function wins(id) {
+  const keys = D.seasons.map(s => s.key).filter(k => k !== D.currentSeason && seasonChamp(k) === id).sort((a, b) => a - b);
+  if (!keys.length) return "";
+  return `<span class="wins">${keys.map(k => { const i = seasonInfo(k);
+    return `<span title="Vítěz sezóny: ${esc(i.name)}">${D.seasonMode === "quarterly" || (CLUB() && D.seasonMode === "monthly") ? i.emoji : "🏆"}</span>`; }).join("")}</span>`;
+}
+
+// How long the leader has been first (user request): replays everyone's rating evening by evening and finds the evening
+// since which this player has been top of the ranked players (enough rated games, not retired or inactive) without a break.
+function leaderSince(id) {
+  const min = D.settings.provisionalGames;
+  const out = new Set(D.players.filter(p => p.retired || p.inactive).map(p => p.id));
+  const rating = new Map(D.players.map(p => [p.id, p.startRating])), rated = new Map(), games = new Map();
+  const evenings = [...new Set(D.games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => a - b);
+  let since = null;
+  for (const e of evenings) {
+    for (const g of D.games) if (eveningKey(g.date).getTime() === e) {
+      rating.set(g.white, g.whiteBefore + g.whiteChange);
+      rating.set(g.black, g.blackBefore + g.blackChange);
+      for (const pid of [g.white, g.black]) {
+        games.set(pid, (games.get(pid) || 0) + 1);
+        if (g.rated) rated.set(pid, (rated.get(pid) || 0) + 1);
+      }
+    }
+    const top = D.players.filter(p => !out.has(p.id) && (rated.get(p.id) || 0) >= min)
+      .sort((a, b) => rating.get(b.id) - rating.get(a.id) || (games.get(b.id) || 0) - (games.get(a.id) || 0)
+        || a.name.localeCompare(b.name, "cs"))[0];
+    if (top && top.id === id) { if (since === null) since = e; } else since = null;
+  }
+  return since;
+}
+function leaderDays(id) {
+  const since = leaderSince(id);
+  if (since === null) return null;
+  return { since, days: Math.max(0, Math.round((eveningKey(new Date().toISOString()).getTime() - since) / 86400000)) };
+}
+const daysText = n => `${n} ${plural(n, "den", "dny", "dní")}`;
+function reign(id) {
+  const r = leaderDays(id);
+  if (!r) return "";
+  return `<span class="reign" title="Na prvním místě od ${dateLong(new Date(r.since))}">${r.days === 0 ? "na čele od dneška" : `na čele ${daysText(r.days)}`}</span>`;
+}
+
+const RING_SVG = `<svg class="ring" viewBox="0 0 24 24" role="img" aria-label="Prsten moci"><title>Prsten moci – první místo v žebříčku</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5c542"/>
+  <stop offset="1" stop-color="#b8860b"/></linearGradient></defs>
+  <ellipse cx="12" cy="13" rx="8.2" ry="7.2" fill="none" stroke="url(#gold)" stroke-width="3.4"/>
+  <path d="M6.2 9.6 A7 6 0 0 1 12 6.6" fill="none" stroke="#fffbe0" stroke-width="1.1" stroke-linecap="round" opacity=".9"/></svg>`;
+const RING = `<img class="ring-img" src="prsten-ikona.png" alt="Prsten moci" title="Prsten moci – první místo v žebříčku" onerror="this.outerHTML=RING_SVG">`;
+
+// ---------- Ladder table ----------
+function viewTable() {
+  const showAll = localStorage.getItem("showInactive") === "1";
+  const visible = D.players.filter(p => showAll || (!p.inactive && !p.retired));
+  const ranked = visible.filter(p => !p.provisional && !p.retired).sort((a, b) => b.rating - a.rating || b.games - a.games || a.name.localeCompare(b.name, "cs"));
+  const rest = visible.filter(p => p.provisional || p.retired).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name, "cs"));
+  let rank = 0, prev = null;
+  const rows = ranked.map((p, i) => { if (p.rating !== prev) { rank = i + 1; prev = p.rating; } return { p, rank }; })
+    .concat(rest.map(p => ({ p, rank: null })));
+  const cur = D.currentSeason;
+  const body = rows.map(({ p, rank }) => {
+    const st = seasonStat(p, cur);
+    const tag = p.retired ? `<span class="tag">ukončil</span>` : p.inactive ? `<span class="tag">neaktivní</span>`
+      : p.provisional ? `<span class="tag new" title="Do pořadí se počítají hráči s nejméně ${D.settings.provisionalGames} ${D.settings.provisionalGames === 1 ? "partií" : "partiemi"}">je to nováček</span>` : "";
+    return `<tr class="click ${rank === 1 ? "leader" : ""}" onclick="location.hash='hrac/${encodeURIComponent(p.id)}'">
+      <td class="rank ${rank === 1 ? "rank1" : ""}">${rank ?? "–"}${rank === 1 ? RING : ""}</td>
+      <td>${esc(p.name)}${wins(p.id)}${rank === 1 ? reign(p.id) : ""}${tag}</td>
+      <td class="n elo">${p.rating}${p.provisional ? "?" : ""}</td>
+      <td class="n ${st ? cls(st.change) : "muted"}">${st ? signed(st.change) : "–"}</td>
+      <td class="n">${p.games}</td>
+      <td class="n hide-sm">${p.wins}–${p.draws}–${p.losses}</td>
+      <td class="hide-sm">${formStrip(p.form)}</td>
+      <td class="hide-sm muted" ${p.lastPlayed ? `title="${dateLong(new Date(p.lastPlayed))} v ${timeOf(new Date(p.lastPlayed))}"` : ""}>${relDay(p.lastPlayed)}</td></tr>`;
+  }).join("");
+  const hidden = D.players.filter(p => p.inactive || p.retired).length;
+  return SUBTABS("zebricek") + `<div class="controls">
+      <span>Seřazeno podle Elo · do pořadí se počítají hráči s nejméně ${D.settings.provisionalGames} ${D.settings.provisionalGames === 1 ? "partií" : "partiemi"}</span>
+      ${hidden ? `<label><input type="checkbox" id="showAll" ${showAll ? "checked" : ""}> zobrazit neaktivní (${hidden})</label>` : ""}
+    </div>
+    <div class="card" style="padding:4px 6px">
+    ${rows.length ? `<table><thead><tr><th>#</th><th>Hráč</th><th class="n">Elo</th><th class="n">Sezóna</th><th class="n">Partie</th>
+      <th class="n hide-sm">V–R–P</th><th class="hide-sm">Forma</th><th class="hide-sm">Naposledy</th></tr></thead><tbody>${body}</tbody></table>`
+      : `<p class="muted" style="padding:10px">Zatím žádní hráči.</p>`}
+    </div>`;
+}
+
+// ---------- Sovy a skřivani: ranking by the average time of day a player's games were played ----------
+// Žebříček has two sub-tabs: the Elo ranking and this one.
+const SUBTABS = on => `<div class="subtabs"><a href="#zebricek" class="${on === "zebricek" ? "on" : ""}">Elo</a>
+  <a href="#sovy" class="${on === "sovy" ? "on" : ""}">🦉 Sovy a skřivani 🐦</a></div>`;
+
+function viewOwls() {
+  // Minutes after 6:00, so a game at 0:30 counts as later than one at 23:30 (the pub evening runs past midnight).
+  const mins = iso => { const d = new Date(iso); return (d.getHours() * 60 + d.getMinutes() - 360 + 1440) % 1440; };
+  const clock = m => { const t = Math.round(m + 360) % 1440; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+  const rows = D.players.filter(p => !p.retired).map(p => {
+    const times = D.games.filter(g => g.white === p.id || g.black === p.id).map(g => mins(g.date));
+    return { p, n: times.length, avg: times.reduce((a, b) => a + b, 0) / Math.max(1, times.length) };
+  }).filter(r => r.n > 0).sort((a, b) => b.avg - a.avg || b.n - a.n || a.p.name.localeCompare(b.p.name, "cs"));
+  if (!rows.length) return SUBTABS("sovy") + `<div class="card muted">Zatím se nehrálo.</div>`;
+  const lo = rows[rows.length - 1].avg, hi = rows[0].avg;
+  const body = rows.map((r, i) => {
+    const tag = i === 0 ? `<span class="tag owl">🦉 sova</span>`
+      : i === rows.length - 1 ? `<span class="tag lark">🐦 skřivan</span>` : "";
+    const pos = hi > lo ? (r.avg - lo) / (hi - lo) : 1;
+    return `<tr class="click" onclick="location.hash='hrac/${encodeURIComponent(r.p.id)}'">
+      <td class="rank">${i + 1}</td><td>${esc(r.p.name)}${tag}</td>
+      <td class="n elo">${clock(r.avg)}</td><td class="n">${r.n}</td>
+      <td class="hide-sm" style="width:34%"><div class="nightbar"><i style="left:calc(${(pos * 100).toFixed(1)}% - 6px)"></i></div></td></tr>`;
+  }).join("");
+  return SUBTABS("sovy") + `<div class="controls"><span>Seřazeno podle průměrného času partií · nahoře sova (hraje nejpozději),
+      dole skřivan (nejdříve)${CLUB() ? "" : " · partie po půlnoci patří k předchozímu večeru"}</span></div>
+    <div class="card" style="padding:4px 6px"><table><thead><tr><th>#</th><th>Hráč</th><th class="n">Průměrný čas</th>
+      <th class="n">Partie</th><th class="hide-sm">${clock(lo)} → ${clock(hi)}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+// ---------- Novinky: "Poslední události" (the latest game evening) and the history of every earlier evening ----------
+// What happened on one evening: games and players, biggest gain and loss, the biggest upset, newcomers.
+function eveningFacts(key, firstEvening) {
+  const tonight = D.games.filter(g => eveningKey(g.date).getTime() === key);
+  const change = new Map();
+  for (const g of tonight) {
+    change.set(g.white, (change.get(g.white) || 0) + (g.rated ? g.whiteChange : 0));
+    change.set(g.black, (change.get(g.black) || 0) + (g.rated ? g.blackChange : 0));
+  }
+  const people = [...change.keys()].sort((a, b) => change.get(b) - change.get(a));
+  const newcomers = people.filter(id => firstEvening.get(id) === key);
+  const facts = [`<span class="nightfact">${partie(tonight.length)} · ${people.length} ${plural(people.length, "hráč", "hráči", "hráčů")}</span>`];
+  const best = people[0], worst = people[people.length - 1];
+  if (best && change.get(best) > 0)
+    facts.push(`<span class="nightfact"><span class="k">Největší zisk:</span> ${playerLink(best)} <span class="plus">${signed(change.get(best))}</span></span>`);
+  if (worst && worst !== best && change.get(worst) < 0)
+    facts.push(`<span class="nightfact"><span class="k">Největší ztráta:</span> ${playerLink(worst)} <span class="minus">${signed(change.get(worst))}</span></span>`);
+  // The biggest win against a stronger opponent (at least 50 Elo).
+  let upset = null;
+  for (const g of tonight) {
+    const gap = g.result === "1-0" ? g.blackBefore - g.whiteBefore : g.result === "0-1" ? g.whiteBefore - g.blackBefore : 0;
+    if (gap >= 50 && (!upset || gap > upset.gap)) upset = { g, gap };
+  }
+  if (upset) {
+    const g = upset.g;
+    facts.push(`<span class="nightfact"><span class="k">Překvapení:</span> ${playerLink(g.white)} – ${playerLink(g.black)} ${g.result.replace("-", "–")}
+      <span class="k">(rozdíl ${upset.gap} Elo)</span></span>`);
+  }
+  if (newcomers.length)
+    facts.push(`<span class="nightfact"><span class="k">Nově v žebříčku:</span> ${newcomers.map(playerLink).join(", ")}</span>`);
+  return facts.join("");
+}
+
+// Short season summary at the top of Novinky: the current season so far, and – for the first four weeks of a new
+// season – the final results of the one that just ended. Everything comes from `games` and the players' season stats.
+function seasonStart(key) {
+  const s = D.seasons.find(x => x.key === key) || {};
+  switch (D.seasonMode) {
+    case "quarterly": return new Date(s.year ?? Math.floor(key / 10), [2, 5, 8, 11][s.part ?? key % 10], 1);
+    case "monthly": return new Date(s.year, (s.part || 1) - 1, 1);
+    case "yearly": return new Date(s.year, 0, 1);
+    default: return s.start ? new Date(s.start) : null;
+  }
+}
+function seasonSummary(key, final) {
+  const info = seasonInfo(key), min = D.settings.seasonMinGames;
+  const games = D.games.filter(g => g.season === key);
+  if (!games.length) return final ? "" : seasonWelcome(key);
+  const people = D.players.map(p => ({ p, st: seasonStat(p, key) })).filter(x => x.st);
+  const nights = [...new Set(games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => a - b);
+  const evenings = nights.length;
+  // "21 partií za 9 dní": from the first to the last game evening (user: a short season, lots of games).
+  const days = Math.round((nights[evenings - 1] - nights[0]) / 86400000) + 1;
+  const facts = [`<span class="nightfact">${partie(games.length)}${final && evenings > 1 ? ` za ${days} ${plural(days, "den", "dny", "dní")}` : ""}
+    · ${evenings} ${CLUB() ? plural(evenings, "herní den", "herní dny", "herních dnů") : plural(evenings, "herní večer", "herní večery", "herních večerů")} · ${people.length} ${plural(people.length, "hráč", "hráči", "hráčů")}</span>`];
+  const champ = seasonChamp(key);
+  if (champ) {
+    const st = seasonStat(player(champ), key);
+    facts.push(`<span class="nightfact"><span class="k">${final ? "👑 Vítěz sezóny" : "Vede"}:</span> ${playerLink(champ)} <span class="${cls(st.change)}">${signed(st.change)}</span></span>`);
+  } else {
+    facts.push(`<span class="nightfact"><span class="k">${final ? "Vítěz sezóny:" : "Vede:"}</span> ${final ? "nikdo" : "zatím nikdo"} nemá ${partie(min)}</span>`);
+  }
+  const busiest = people.slice().sort((a, b) => b.st.games - a.st.games)[0];
+  if (busiest && busiest.st.games > 1)
+    facts.push(`<span class="nightfact"><span class="k">Nejvíc partií:</span> ${playerLink(busiest.p.id)} <span class="k">(${busiest.st.games})</span></span>`);
+  // Longest run of wins in a row within the season (games are in replay order).
+  const run = new Map(); let streak = null;
+  for (const g of games) {
+    for (const [id, won] of [[g.white, g.result === "1-0"], [g.black, g.result === "0-1"]]) {
+      const n = won ? (run.get(id) || 0) + 1 : 0;
+      run.set(id, n);
+      if (n >= 3 && (!streak || n > streak.n)) streak = { id, n };
+    }
+  }
+  if (streak) facts.push(`<span class="nightfact"><span class="k">Nejdelší série výher:</span> ${playerLink(streak.id)} <span class="k">(${streak.n})</span></span>`);
+  let upset = null;
+  for (const g of games) {
+    const gap = g.result === "1-0" ? g.blackBefore - g.whiteBefore : g.result === "0-1" ? g.whiteBefore - g.blackBefore : 0;
+    if (gap >= 50 && (!upset || gap > upset.gap)) upset = { g, gap };
+  }
+  if (upset) facts.push(`<span class="nightfact"><span class="k">Překvapení sezóny:</span> ${playerLink(upset.g.white)} – ${playerLink(upset.g.black)}
+      ${upset.g.result.replace("-", "–")} <span class="k">(rozdíl ${upset.gap} Elo)</span></span>`);
+  return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>${final ? "konečné výsledky" : "průběžně"}</small></h2>
+    <div class="nightfacts">${facts.join("")}</div>${final ? "" : seasonNote(key)}</div>`;
+}
+// Announcements for one season, shown in its card (user request 2026-12-01: winter 2026/27 keeps FIDE-style Elo,
+// spring 2027 switches to Glicko-2). Keys are quarterly season keys: year * 10 + 0 spring / 1 summer / 2 autumn / 3 winter.
+const SEASON_NOTES = { 20263: "Zimu ještě hrajeme na klasické Elo (jako FIDE). Od jara přecházíme na Glicko-2 (jako lichess)." };
+function seasonNote(key) {
+  const t = D.seasonMode === "quarterly" && !CLUB() ? SEASON_NOTES[key] : null;
+  return t ? `<p class="seasonnote">ℹ️ ${t}</p>` : "";
+}
+// A new season before its first game: a short seasonal welcome instead of empty numbers.
+function seasonWelcome(key) {
+  const info = seasonInfo(key);
+  const lines = ["Venku se probouzí jaro a šachovnice čekají na první jarní partii.",
+    "Léto je tady – zahrádka i šachovnice čekají na první letní partii.",
+    "Listí padá a u šachovnic se zase sedá. Na první podzimní partii se teprve čeká.",
+    "Venku mrzne, ale u šachovnic v hospodě je teplo. Na první zimní partii se teprve čeká."];
+  const text = D.seasonMode === "quarterly" && !CLUB() ? lines[key % 10] : "Nová sezóna začala – na první partii se teprve čeká.";
+  return `<div class="card lastnight" style="--sc:${info.color}"><h2>${info.emoji} ${esc(info.name)} <small>začíná</small></h2>
+    <p style="margin:0">${text}</p>${seasonNote(key)}</div>`;
+}
+function seasonSummaries() {
+  const cur = D.currentSeason;
+  let out = seasonSummary(cur, false);
+  const prev = D.seasons.map(s => s.key).filter(k => k < cur).sort((a, b) => b - a)[0];
+  const start = seasonStart(cur);
+  // The new season comes first, the final results of the season just ended below it (user request).
+  if (prev !== undefined && start && Date.now() - start.getTime() < 28 * 86400000) out = out + seasonSummary(prev, true);
+  return out;
+}
+
+function viewNews() {
+  if (!D.games.length) return `<div class="card muted">Zatím se nehrálo.</div>`;
+  const firstEvening = new Map();
+  for (const g of D.games) for (const id of [g.white, g.black]) {
+    const e = eveningKey(g.date).getTime();
+    if (!firstEvening.has(id) || e < firstEvening.get(id)) firstEvening.set(id, e);
+  }
+  const evenings = [...new Set(D.games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => b - a);
+  const card = (key, title, sub) => {
+    const s = seasonInfo(D.games.find(g => eveningKey(g.date).getTime() === key).season);
+    return `<div class="card lastnight" style="--sc:${s.color}"><h2>${title} <small>${sub}</small></h2>
+      <div class="nightfacts">${eveningFacts(key, firstEvening)}</div></div>`;
+  };
+  // Day and date of the latest evening, e.g. "středa 18. listopadu 2026" (user: not "včera večer").
+  const latest = evenings[0];
+  return seasonSummaries() + card(latest, "Poslední události", dateLong(new Date(latest)))
+    + (evenings.length > 1 ? `<h2 class="hist">${CLUB() ? "Historie herních dnů" : "Historie herních večerů"}</h2>`
+       + evenings.slice(1).map(k => card(k, cap(dateLong(new Date(k))), "")).join("") : "");
+}
+
+function gameRow(g, withTime = true) {
+  const side = (id, before, change, left) => `<div class="side ${left ? "left" : ""}">
+      ${left ? "" : playerLink(id)} <span class="muted">${before}</span>
+      ${g.rated ? `<span class="${cls(change)}">${signed(change)}</span>` : ""} ${left ? playerLink(id) : ""}</div>`;
+  return `<div class="game">
+    ${withTime ? `<span class="time muted">${timeOf(new Date(g.date))}</span>` : ""}
+    ${side(g.white, g.whiteBefore, g.whiteChange, true)}
+    <span class="res" ${g.rated ? "" : `title="Nehodnocená partie"`}>${g.result.replace("-", "–")}${g.rated ? "" : " *"}</span>
+    ${side(g.black, g.blackBefore, g.blackChange, false)}</div>`;
+}
+
+function viewGames() {
+  if (!D.games.length) return `<div class="card muted">Zatím se nehrálo.</div>`;
+  const groups = new Map();
+  for (const g of [...D.games].reverse()) {
+    const k = eveningKey(g.date).getTime();
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(g);
+  }
+  const anyUnrated = D.games.some(g => !g.rated);
+  return [...groups.entries()].map(([k, gs]) => {
+    const s = seasonInfo(gs[0].season);
+    return `<div class="card"><div class="evening"><span>${cap(dateLong(new Date(k)))}</span>
+      <span style="color:${s.color}">${s.emoji} ${esc(s.name)}</span></div>${gs.map(g => gameRow(g)).join("")}</div>`;
+  }).join("") + (anyUnrated ? `<p class="muted">* nehodnocená partie (nad limit partií se stejným soupeřem za ${CLUB() ? "den" : "večer"})</p>` : "");
+}
+
+// ---------- Rating over time (all players) ----------
+// Every player keeps one colour for good (by when they joined); the current leader is drawn in gold.
+const COLORS = ["#e0702a", "#3b82f6", "#22c55e", "#ef4444", "#a855f7", "#06b6d4", "#ec4899", "#84cc16", "#6366f1", "#14b8a6", "#94a3b8", "#d946ef"];
+const GOLD = "#f5c542";
+let trendFocus = null, trendAnimate = false, lastView = null;
+
+// Smooth line that never overshoots (monotone cubic, like d3's curveMonotoneX).
+function monoPath(P) {
+  const f = v => v.toFixed(1), n = P.length;
+  if (n < 2) return `M${f(P[0][0])},${f(P[0][1])}`;
+  const dx = [], s = [], m = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; s[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+  m[0] = s[0]; m[n - 1] = s[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = s[i - 1] * s[i] <= 0 ? 0 : (s[i - 1] + s[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (s[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / s[i], b = m[i + 1] / s[i], h = a * a + b * b;
+    if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * s[i]; m[i + 1] = t * b * s[i]; }
+  }
+  let d = `M${f(P[0][0])},${f(P[0][1])}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    d += ` C${f(P[i][0] + h)},${f(P[i][1] + m[i] * h)} ${f(P[i + 1][0] - h)},${f(P[i + 1][1] - m[i + 1] * h)} ${f(P[i + 1][0])},${f(P[i + 1][1])}`;
+  }
+  return d;
+}
+
+// Surname for the end-of-line labels ("Baran, Vojtěch" → Baran, "Mikita Elinov" → Elinov); full name if two share it.
+function shortNames(people) {
+  const sur = p => p.name.includes(",") ? p.name.split(",")[0].trim() : p.name.trim().split(/\s+/).pop();
+  const count = new Map();
+  people.forEach(p => count.set(sur(p), (count.get(sur(p)) || 0) + 1));
+  return new Map(people.map(p => [p.id, count.get(sur(p)) > 1 ? p.name : sur(p)]));
+}
+
+function viewTrend() {
+  if (!D.games.length) return `<div class="card muted">Graf se ukáže po první partii.</div>`;
+  // One column per evening; each player's rating at the end of that evening (unchanged if they didn't play).
+  const evenings = [...new Set(D.games.map(g => eveningKey(g.date).getTime()))].sort((a, b) => a - b);
+  const people = D.players.filter(p => !p.retired && p.games > 0).sort((a, b) => b.rating - a.rating);
+  const leader = (D.players.find(p => p.rank === 1) || {}).id;
+  const color = new Map(D.players.map((p, i) => [p.id, p.id === leader ? GOLD : COLORS[i % COLORS.length]]));
+  const series = new Map(people.map(p => [p.id, { r: p.startRating, pts: [p.startRating], played: [false] }]));
+  for (const e of evenings) {
+    const tonight = D.games.filter(g => eveningKey(g.date).getTime() === e);
+    for (const g of tonight) {
+      if (series.has(g.white)) series.get(g.white).r = g.whiteBefore + g.whiteChange;
+      if (series.has(g.black)) series.get(g.black).r = g.blackBefore + g.blackChange;
+    }
+    for (const [id, s] of series) {
+      s.played.push(tonight.some(g => g.white === id || g.black === id));
+      s.pts.push(s.r);
+    }
+  }
+  // A player who joined later starts their line the evening before their first game, not flat from "start".
+  for (const s of series.values()) s.from = Math.max(0, s.played.indexOf(true) - 1);
+  const start = D.settings.startRating;
+  const all = [...series.values()].flatMap(s => s.pts.slice(s.from)).concat(start);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  lo = Math.floor((lo - 10) / 25) * 25; hi = Math.ceil((hi + 10) / 25) * 25;
+
+  // Drawn at the real width of the page, so text stays the same size on phones and desktops.
+  const short = shortNames(people);
+  const W = Math.round(Math.min(940, Math.max(300, (($("#main") || {}).clientWidth || 680) - 30)));
+  const H = W < 520 ? 300 : 340, n = evenings.length;
+  const longest = Math.max(...people.map(p => (short.get(p.id) + " " + p.rating).length));
+  const L = 40, R = Math.min(W < 520 ? 132 : 170, longest * 7.6 + 20), T = 14, B = 34;
+  const x = i => L + i * (W - L - R) / Math.max(1, n);
+  const y = v => T + (hi - v) * (H - T - B) / Math.max(1, hi - lo);
+
+  // Faint grid with the scale on the left; the starting rating as a dashed line.
+  const step = Math.max(25, Math.ceil((hi - lo) / 5 / 25) * 25);
+  let grid = "";
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    if (Math.abs(v - start) < step * 0.4) continue;
+    grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-opacity=".55"/>
+             <text x="${L - 7}" y="${y(v) + 4}" font-size="12" fill="var(--muted)" text-anchor="end">${v}</text>`;
+  }
+  grid += `<line x1="${L}" x2="${W - R}" y1="${y(start)}" y2="${y(start)}" stroke="var(--muted)" stroke-opacity=".6" stroke-dasharray="5 5"/>
+           <text x="${L - 7}" y="${y(start) + 4}" font-size="12" fill="var(--ink)" text-anchor="end"><title>Začátek – každý začíná na ${start}</title>${start}</text>`;
+  const every = Math.ceil(n / (W < 520 ? 4 : 8));
+  const ticks = [x(1) - x(0) < 70 ? "" : `<text x="${x(0)}" y="${H - 10}" font-size="12" fill="var(--muted)">start</text>`].concat(evenings.map((e, i) =>
+    (i + 1) % every === 0 || i === n - 1 ? `<text x="${x(i + 1)}" y="${H - 10}" font-size="12" fill="var(--muted)" text-anchor="end">${new Date(e).getDate()}. ${new Date(e).getMonth() + 1}.</text>` : "")).join("");
+
+  // Only a line you tapped gets a soft glow underneath.
+  const glowID = trendFocus && series.has(trendFocus) ? trendFocus : null;
+  let glow = "";
+  if (glowID && series.has(glowID)) {
+    const gs = series.get(glowID), P = gs.pts.map((v, i) => [x(i), y(v)]).slice(gs.from);
+    glow = `<defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${color.get(glowID)}" stop-opacity=".20"/><stop offset=".85" stop-color="${color.get(glowID)}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${monoPath(P)} L${x(n).toFixed(1)},${H - B} L${x(gs.from).toFixed(1)},${H - B} Z" fill="url(#glow)"/>`;
+  }
+
+  // Draw-in when the tab opens: the lines are revealed left to right, half a second per evening; each dot appears as
+  // the sweep reaches its evening and the names fade in at the end. Not on taps or resizes; none with reduced motion.
+  const STEP = 0.5;
+  const motion = trendAnimate && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // The sweep is driven by startReveal() (requestAnimationFrame): SMIL <animate> starts on the document's clock, not when
+  // the graph is inserted, so it jumped straight to the end.
+  const reveal = motion ? `<defs><clipPath id="reveal"><rect x="0" y="0" height="${H}" width="${x(0).toFixed(1)}"
+      data-from="${x(0).toFixed(1)}" data-to="${(x(n) + 8).toFixed(1)}" data-dur="${n * STEP}"/></clipPath></defs>` : "";
+  const at = i => motion ? ` style="animation-delay:${(i * STEP).toFixed(1)}s"` : "";
+
+  const lines = new Map(people.map(p => {
+    const s = series.get(p.id), c = color.get(p.id);
+    const faded = trendFocus && trendFocus !== p.id;
+    const width = trendFocus === p.id ? 4 : p.id === leader ? 3.5 : 2.5;
+    const dots = s.pts.map((v, i) => s.played[i]
+      ? `<circle class="dot"${at(i)} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${p.id === leader || trendFocus === p.id ? 4.5 : 3.5}" fill="${c}" stroke="var(--card)" stroke-width="1.5"/>` : "").join("");
+    return [p.id, `<g opacity="${faded ? 0.15 : 1}"><path d="${monoPath(s.pts.map((v, i) => [x(i), y(v)]).slice(s.from))}"
+      fill="none" stroke="${c}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>${dots}</g>`];
+  }));
+
+  // Name and Elo at the end of every line, nudged apart so they never overlap.
+  const gap = 16, top = T + 6, bottom = H - B;
+  const tags = people.map(p => ({ p, y: y(series.get(p.id).pts[n]) })).sort((a, b) => a.y - b.y);
+  tags.forEach((t, i) => { t.ly = Math.max(t.y, i ? tags[i - 1].ly + gap : top); });
+  for (let i = tags.length - 1; i >= 0; i--) {
+    const limit = i === tags.length - 1 ? bottom : tags[i + 1].ly - gap;
+    if (tags[i].ly > limit) tags[i].ly = limit;
+  }
+  const labels = tags.map(t => {
+    const faded = trendFocus && trendFocus !== t.p.id, c = color.get(t.p.id), bold = t.p.id === leader || trendFocus === t.p.id;
+    return `<g class="dt"${at(n)}><g opacity="${faded ? 0.3 : 1}">
+      ${Math.abs(t.ly - t.y) > 3 ? `<path d="M${x(n) + 4},${t.y} L${x(n) + 10},${t.ly}" stroke="${c}" stroke-opacity=".6" fill="none"/>` : ""}
+      <text x="${x(n) + 13}" y="${t.ly + 4}" font-size="13" fill="${c}" font-weight="${bold ? 700 : 500}">${esc(short.get(t.p.id))}
+      <tspan fill="var(--muted)" font-weight="400"> ${t.p.rating}</tspan></text></g></g>`;
+  }).join("");
+
+  // Faded lines first, the highlighted one on top.
+  const order = [...people].sort((a, b) => ((a.id === trendFocus) * 2 + (a.id === leader)) - ((b.id === trendFocus) * 2 + (b.id === leader)));
+  const legend = people.map(p => `<button class="${trendFocus === p.id ? "on" : ""}" data-id="${esc(p.id)}">
+      <i style="background:${color.get(p.id)}"></i>${esc(p.name)} <span class="muted">${p.rating}</span></button>`).join("");
+  return `<div class="card"><h2>Vývoj Elo všech hráčů</h2>
+    <svg class="trend${motion ? " draw" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Vývoj Elo v čase">${grid}${ticks}${reveal}<g${motion ? ' clip-path="url(#reveal)"' : ""}>${glow}${order.map(p => lines.get(p.id)).join("")}</g>${labels}</svg>
+    <div class="legend" id="legend">${legend}</div>
+    <p class="muted" style="font-size:.85rem;margin-bottom:0">${CLUB() ? "Jeden sloupec = jeden herní den. Tečka znamená, že hráč ten den hrál." : "Jeden sloupec = jeden herní večer. Tečka znamená, že hráč ten večer hrál."} Klepnutím na jméno zvýrazníte jeho čáru.</p></div>`;
+}
+
+// ---------- Seasons ----------
+function viewSeasons() {
+  const min = D.settings.seasonMinGames;
+  return `<p class="muted">Titul vítěze sezóny získá hráč, který za sezónu nejvíc zvýší své Elo (alespoň ${partie(min)}).</p>` +
+    D.seasons.map(s => {
+      const info = seasonInfo(s.key), current = s.key === D.currentSeason;
+      const res = D.players.map(p => ({ p, st: seasonStat(p, s.key) })).filter(x => x.st)
+        .map(x => ({ ...x, ok: x.st.games >= min }))
+        .sort((a, b) => (b.ok - a.ok) || (b.st.change - a.st.change) || (b.st.games - a.st.games));
+      const champ = res.find(x => x.ok);
+      const list = res.slice(0, current ? 10 : 5).map((x, i) => `<tr>
+          <td class="rank">${i + 1}.</td><td>${playerLink(x.p.id)}</td>
+          <td class="n ${cls(x.st.change)}">${signed(x.st.change)}</td><td class="n muted">${partie(x.st.games)}</td>
+          <td class="muted hide-sm">${x.ok ? "" : `chybí ${partie(min - x.st.games)}`}</td></tr>`).join("");
+      return `<div class="card season" style="--sc:${info.color}">
+        <div class="head"><div><div class="title">${info.emoji} ${esc(info.name)}</div><div class="muted">${esc(info.span)}</div></div>
+        <div>${current ? `<span class="badge" style="--season:${info.color}">Aktuální sezóna</span>` : ""}
+        ${champ ? `<span class="lead">${current ? "Vede" : "👑 Vítěz"}: ${esc(champ.p.name)} (${signed(champ.st.change)})</span>` : ""}</div></div>
+        ${res.length ? `<table><tbody>${list}</tbody></table>` : `<p class="muted">Zatím žádné partie.</p>`}</div>`;
+    }).join("");
+}
+
+// ---------- Player ----------
+function chart(p) {
+  const pts = [p.startRating].concat(p.history.map(h => h.rating));
+  if (pts.length < 2) return "";
+  const W = 600, H = 190, pad = 28, lo = Math.min(...pts), hi = Math.max(...pts), span = Math.max(20, hi - lo);
+  const x = i => pad + i * (W - 2 * pad) / (pts.length - 1);
+  const y = v => H - pad - (v - lo + span * 0.1) * (H - 2 * pad) / (span * 1.2);
+  const line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const grid = [lo, Math.round((lo + hi) / 2), hi].filter((v, i, a) => a.indexOf(v) === i)
+    .map(v => `<line x1="${pad}" x2="${W - pad}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>
+               <text x="${W - pad + 4}" y="${y(v) + 4}" font-size="14" fill="var(--muted)">${v}</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W + 10} ${H}" role="img" aria-label="Vývoj Elo">
+    ${grid}<path d="${line}" fill="none" stroke="var(--season)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x(pts.length - 1)}" cy="${y(pts[pts.length - 1])}" r="5" fill="var(--season)"/></svg>
+    <div class="muted" style="font-size:.85rem">Vývoj Elo po každé hodnocené partii (začátek ${p.startRating})</div>`;
+}
+
+function viewPlayer(id) {
+  const p = player(id);
+  if (!p) return `<a class="back" href="#zebricek">← Žebříček</a><div class="card">Hráč nenalezen.</div>`;
+  const mine = D.games.filter(g => g.white === id || g.black === id);
+  const h2h = new Map();
+  for (const g of mine) {
+    const opp = g.white === id ? g.black : g.white;
+    const s = g.result === "½-½" ? 0.5 : ((g.result === "1-0") === (g.white === id) ? 1 : 0);
+    const r = h2h.get(opp) || { w: 0, d: 0, l: 0 };
+    s === 1 ? r.w++ : s === 0 ? r.l++ : r.d++;
+    h2h.set(opp, r);
+  }
+  const h2hRows = [...h2h.entries()].map(([opp, r]) => ({ opp, ...r, n: r.w + r.d + r.l, s: r.w + r.d / 2 }))
+    .sort((a, b) => b.n - a.n || b.s - a.s)
+    .map(r => `<tr><td>${playerLink(r.opp)}</td><td class="n">${r.n}</td><td class="n">${r.w}–${r.d}–${r.l}</td><td class="n">${score(r.s)}/${r.n}</td></tr>`).join("");
+  const best = Math.max(p.startRating, ...p.history.map(h => h.rating));
+  const pct = p.games ? Math.round((p.wins + p.draws / 2) / p.games * 100) : 0;
+  const ranked = D.players.filter(x => !x.provisional && !x.retired && !x.inactive).sort((a, b) => b.rating - a.rating);
+  const pos = ranked.findIndex(x => x.id === id);
+  return `<a class="back" href="#zebricek">← Žebříček</a>
+    <div class="card"><span class="bigelo">${p.rating}${p.provisional ? "?" : ""}</span><h2 style="font-size:1.4rem">${esc(p.name)}${wins(p.id)}</h2>
+      <div class="facts">
+        <div><b>${pos >= 0 ? pos + 1 + "." : "–"}${pos === 0 ? RING : ""}</b><span>pořadí</span></div>
+        <div><b>${p.games}</b><span>partie</span></div>
+        <div><b>${p.wins}–${p.draws}–${p.losses}</b><span>výhry–remízy–prohry</span></div>
+        <div><b>${pct} %</b><span>úspěšnost</span></div>
+        <div><b>${best}</b><span>nejvyšší Elo</span></div>
+        ${pos === 0 && leaderDays(id) ? `<div title="Na prvním místě od ${dateLong(new Date(leaderDays(id).since))}"><b>${leaderDays(id).days === 0 ? "od dneška" : daysText(leaderDays(id).days)}</b><span>na čele žebříčku</span></div>` : ""}
+      </div>${chart(p)}</div>
+    ${h2hRows ? `<div class="card"><h2>Vzájemné zápasy</h2><table><thead><tr><th>Soupeř</th><th class="n">Partie</th><th class="n">V–R–P</th><th class="n">Skóre</th></tr></thead><tbody>${h2hRows}</tbody></table></div>` : ""}
+    ${mine.length ? `<div class="card"><h2>Poslední partie</h2>${[...mine].reverse().slice(0, 12).map(g =>
+        `<div class="muted" style="font-size:.85rem;margin-top:6px">${dateShort(new Date(g.date))}</div>${gameRow(g, false)}`).join("")}</div>` : ""}`;
+}
+
+// ---------- Shell ----------
+// Widens the graph's clip from the first to the last evening at a constant speed (viewTrend sets the timing).
+let revealFrame = 0;
+function startReveal() {
+  cancelAnimationFrame(revealFrame);
+  const r = document.querySelector("#reveal rect");
+  if (!r) return;
+  const from = +r.dataset.from, to = +r.dataset.to, ms = +r.dataset.dur * 1000, t0 = performance.now();
+  const tick = now => {
+    const k = Math.min(1, (now - t0) / ms);
+    r.setAttribute("width", (from + (to - from) * k).toFixed(1));
+    if (k < 1) revealFrame = requestAnimationFrame(tick);
+  };
+  revealFrame = requestAnimationFrame(tick);
+}
+
+function render() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  const v = h.startsWith("hrac/") ? "hrac" : (["novinky", "partie", "vyvoj", "sezony", "sovy"].includes(h) ? h : "zebricek");
+  // The graph draws itself in when you open the tab (not when you tap a name or turn the phone).
+  trendAnimate = v === "vyvoj" && lastView !== "vyvoj";
+  if (v !== lastView) { lastView = v; countView(v); }
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === (v === "sovy" ? "zebricek" : v)));
+  $("#main").innerHTML = v === "hrac" ? viewPlayer(h.slice(5)) : v === "novinky" ? viewNews() : v === "sovy" ? viewOwls() : v === "partie" ? viewGames() : v === "vyvoj" ? viewTrend()
+    : v === "sezony" ? viewSeasons() : viewTable();
+  startReveal();
+  document.querySelectorAll("#legend button").forEach(b => b.onclick = () => {
+    trendFocus = trendFocus === b.dataset.id ? null : b.dataset.id;
+    render();
+  });
+  const cb = $("#showAll");
+  if (cb) cb.onchange = () => { localStorage.setItem("showInactive", cb.checked ? "1" : "0"); render(); };
+  if (v === "hrac") window.scrollTo(0, 0);
+}
+
+// Optional header photo per season: upload jaro.jpg, leto.jpg, podzim.jpg or zima.jpg next to index.html.
+const SEASON_PHOTOS = ["jaro.jpg", "leto.jpg", "podzim.jpg", "zima.jpg"];
+function seasonPhoto() {
+  let part;
+  if (D.seasonMode === "quarterly") part = D.currentSeason % 10;
+  else {
+    const m = new Date().getMonth() + 1;
+    part = m >= 3 && m <= 5 ? 0 : m >= 6 && m <= 8 ? 1 : m >= 9 && m <= 11 ? 2 : 3;
+  }
+  const file = SEASON_PHOTOS[part], img = new Image();
+  img.onload = () => {
+    const h = document.querySelector("header");
+    h.style.backgroundImage = `linear-gradient(90deg, rgba(12,10,9,.88) 0%, rgba(12,10,9,.55) 55%, rgba(12,10,9,.2)),
+      linear-gradient(0deg, rgba(12,10,9,.9), transparent 45%), url(${file})`;
+    h.classList.add("photo");
+  };
+  img.src = file;
+}
+
+function init() {
+  const s = seasonInfo(D.currentSeason);
+  seasonPhoto();
+  document.documentElement.style.setProperty("--season", s.color);
+  document.title = D.name;
+  $("#title").textContent = D.name;
+  const bits = [`<span class="badge">${s.emoji} ${esc(s.name)}</span>`, esc(s.span)];
+  if (D.location) bits.push(esc(D.location));
+  $("#meta").innerHTML = bits.filter(Boolean).join(" · ");
+  const g = new Date(D.generated);
+  $("#updated").textContent = `Aktualizováno ${dateShort(g)} v ${timeOf(g)} · ${D.players.filter(p => !p.retired).length} hráčů · ${partie(D.games.length)}`;
+  window.addEventListener("hashchange", render);
+  // Redraw the graph at the new width when the window or phone is turned.
+  let resizeTimer, lastWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (window.innerWidth !== lastWidth && location.hash === "#vyvoj") { lastWidth = window.innerWidth; render(); }
+    }, 150);
+  });
+  render();
+}
+
+// Visitor stats (GoatCounter: no cookies, no personal data), only on the public github.io page, so local copies and
+// previews stay uncounted. Each tab counts as its own page; all player pages count together as "hrac".
+// A school/club ladder (D.style "club") is never counted: it is about children, and it would land in the pub's stats.
+const GOATCOUNTER = "zebricek-sachy";
+function startCounter() {
+  if (!GOATCOUNTER || CLUB() || !location.hostname.endsWith("github.io")) return;
+  window.goatcounter = { no_onload: true };
+  const sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+  sc.onload = () => { if (lastView) countView(lastView); };  // the page drew before the counter loaded
+  document.head.appendChild(sc);
+}
+// Visits from the QR code arrive as ?ref=qr: the first count reports "qr" as where they came from, then the tag is
+// removed from the address so a link shared onwards doesn't count as a QR scan again.
+let visitRef = new URLSearchParams(location.search).get("ref");
+function countView(tab) {
+  const gc = window.goatcounter;
+  if (!gc || typeof gc.count !== "function") return;
+  const vars = { path: location.pathname + "#" + tab, title: { zebricek: "Žebříček", partie: "Partie", vyvoj: "Vývoj", sezony: "Sezóny", hrac: "Hráč" }[tab] || tab };
+  if (visitRef) {
+    vars.referrer = visitRef;
+    visitRef = null;
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+  gc.count(vars);
+}
+
+fetch("zebricek.json?v=" + Date.now(), { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { D = d; init(); startCounter(); })
+  .catch(() => { $("#meta").textContent = "Data žebříčku (zebricek.json) se nepodařilo načíst."; });
+
+window.addEventListener("load", () => {
+  if (typeof qrcode !== "function") return;
+  const btn = $("#qrbtn"), box = $("#qr");
+  btn.hidden = false;
+  btn.onclick = () => {
+    const q = qrcode(0, "M");
+    q.addData(location.origin + location.pathname + "?ref=qr");  // GoatCounter shows these as coming from "qr"
+    q.make();
+    $("#qrimg").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    box.style.display = "flex";
+  };
+  box.onclick = () => { box.style.display = "none"; };
+});
+</script>
+</body>
+</html>
