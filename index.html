@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="ect-template" content="17">
+<meta name="ect-template" content="18">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Šachový žebříček</title>
 <meta name="description" content="Šachový žebříček – sezóna tučňáka (prosinec 2026)">
@@ -343,7 +343,8 @@ function viewTable() {
 
 // ---------- Sovy a skřivani: ranking by the average time of day a player's games were played ----------
 // Žebříček has two sub-tabs: the Elo ranking and this one.
-const SUBTABS = on => `<div class="subtabs"><a href="#zebricek" class="${on === "zebricek" ? "on" : ""}">Elo</a>
+// School/club ladders have no "Sovy a skřivani" (user: it makes no sense for children), so no sub-tabs at all.
+const SUBTABS = on => CLUB() ? "" : `<div class="subtabs"><a href="#zebricek" class="${on === "zebricek" ? "on" : ""}">Elo</a>
   <a href="#sovy" class="${on === "sovy" ? "on" : ""}">🦉 Sovy a skřivani 🐦</a></div>`;
 
 function viewOwls() {
@@ -762,7 +763,7 @@ function startReveal() {
 
 function render() {
   const h = decodeURIComponent(location.hash.replace(/^#/, ""));
-  const v = h.startsWith("hrac/") ? "hrac" : (["novinky", "partie", "vyvoj", "sezony", "sovy"].includes(h) ? h : "zebricek");
+  const v = h.startsWith("hrac/") ? "hrac" : (["novinky", "partie", "vyvoj", "sezony"].includes(h) || (h === "sovy" && !CLUB()) ? h : "zebricek");
   // The graph draws itself in when you open the tab (not when you tap a name or turn the phone).
   trendAnimate = v === "vyvoj" && lastView !== "vyvoj";
   if (v !== lastView) { lastView = v; countView(v); }
