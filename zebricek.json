@@ -265,9 +265,21 @@
       "white" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
       "whiteBefore" : 1019,
       "whiteChange" : -22
+    },
+    {
+      "black" : "0946AB1A-1562-4AC4-9D82-09ACEFD4DDFB",
+      "blackBefore" : 915,
+      "blackChange" : -14,
+      "date" : "2026-12-03T13:53:30Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 202612,
+      "white" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
+      "whiteBefore" : 1028,
+      "whiteChange" : 14
     }
   ],
-  "generated" : "2026-12-03T13:52:08Z",
+  "generated" : "2026-12-03T13:54:05Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -447,7 +459,7 @@
         0,
         0
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-12-03T13:16:21Z",
@@ -468,21 +480,25 @@
         {
           "date" : "2026-12-03T13:44:03Z",
           "rating" : 915
+        },
+        {
+          "date" : "2026-12-03T13:53:30Z",
+          "rating" : 901
         }
       ],
       "id" : "0946AB1A-1562-4AC4-9D82-09ACEFD4DDFB",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:44:03Z",
-      "losses" : 5,
+      "lastPlayed" : "2026-12-03T13:53:30Z",
+      "losses" : 6,
       "name" : "Štěpán K.",
       "provisional" : false,
       "rank" : 7,
-      "rating" : 915,
+      "rating" : 901,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -85,
-          "games" : 5,
+          "change" : -99,
+          "games" : 6,
           "season" : 202612
         }
       ],
@@ -515,12 +531,12 @@
       "draws" : 0,
       "form" : [
         0,
-        0,
+        1,
         1,
         1,
         1
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -541,26 +557,30 @@
         {
           "date" : "2026-12-03T13:47:01Z",
           "rating" : 1028
+        },
+        {
+          "date" : "2026-12-03T13:53:30Z",
+          "rating" : 1042
         }
       ],
       "id" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:47:01Z",
+      "lastPlayed" : "2026-12-03T13:53:30Z",
       "losses" : 2,
       "name" : "Šimon N.",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 1028,
+      "rating" : 1042,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 28,
-          "games" : 5,
+          "change" : 42,
+          "games" : 6,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 3
+      "wins" : 4
     },
     {
       "draws" : 0,
