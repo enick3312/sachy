@@ -433,9 +433,21 @@
       "white" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
       "whiteBefore" : 956,
       "whiteChange" : 16
+    },
+    {
+      "black" : "BA5CFAB5-C25B-4B6C-B7F3-C3B2B24D112B",
+      "blackBefore" : 968,
+      "blackChange" : 20,
+      "date" : "2026-12-03T14:34:42Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
+      "whiteBefore" : 966,
+      "whiteChange" : -20
     }
   ],
-  "generated" : "2026-12-03T14:28:49Z",
+  "generated" : "2026-12-03T14:34:54Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -562,7 +574,7 @@
       "losses" : 3,
       "name" : "Christian J.",
       "provisional" : false,
-      "rank" : 5,
+      "rank" : 6,
       "rating" : 972,
       "retired" : false,
       "seasons" : [
@@ -873,12 +885,12 @@
       "draws" : 0,
       "form" : [
         0,
-        0,
         1,
         0,
-        0
+        0,
+        1
       ],
-      "games" : 8,
+      "games" : 9,
       "history" : [
         {
           "date" : "2026-12-03T13:16:21Z",
@@ -911,26 +923,30 @@
         {
           "date" : "2026-12-03T14:20:23Z",
           "rating" : 968
+        },
+        {
+          "date" : "2026-12-03T14:34:42Z",
+          "rating" : 988
         }
       ],
       "id" : "BA5CFAB5-C25B-4B6C-B7F3-C3B2B24D112B",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:20:23Z",
+      "lastPlayed" : "2026-12-03T14:34:42Z",
       "losses" : 5,
       "name" : "Ondřej P.",
       "provisional" : false,
-      "rank" : 6,
-      "rating" : 968,
+      "rank" : 5,
+      "rating" : 988,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -32,
-          "games" : 8,
+          "change" : -12,
+          "games" : 9,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 3
+      "wins" : 4
     },
     {
       "draws" : 0,
@@ -998,13 +1014,13 @@
     {
       "draws" : 0,
       "form" : [
-        0,
         1,
         0,
         0,
-        1
+        1,
+        0
       ],
-      "games" : 6,
+      "games" : 7,
       "history" : [
         {
           "date" : "2026-12-03T13:15:55Z",
@@ -1029,21 +1045,25 @@
         {
           "date" : "2026-12-03T14:16:19Z",
           "rating" : 966
+        },
+        {
+          "date" : "2026-12-03T14:34:42Z",
+          "rating" : 946
         }
       ],
       "id" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:16:19Z",
-      "losses" : 4,
+      "lastPlayed" : "2026-12-03T14:34:42Z",
+      "losses" : 5,
       "name" : "Ondřej V.",
       "provisional" : false,
       "rank" : 7,
-      "rating" : 966,
+      "rating" : 946,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -34,
-          "games" : 6,
+          "change" : -54,
+          "games" : 7,
           "season" : 202612
         }
       ],
