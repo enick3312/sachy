@@ -205,9 +205,21 @@
       "white" : "BA5CFAB5-C25B-4B6C-B7F3-C3B2B24D112B",
       "whiteBefore" : 1014,
       "whiteChange" : -23
+    },
+    {
+      "black" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
+      "blackBefore" : 1010,
+      "blackChange" : 17,
+      "date" : "2026-12-03T13:47:01Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
+      "whiteBefore" : 967,
+      "whiteChange" : -17
     }
   ],
-  "generated" : "2026-12-03T13:46:12Z",
+  "generated" : "2026-12-03T13:47:22Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -249,7 +261,7 @@
       "losses" : 3,
       "name" : "Adam B.",
       "provisional" : false,
-      "rank" : 2,
+      "rank" : 3,
       "rating" : 977,
       "retired" : false,
       "seasons" : [
@@ -403,7 +415,7 @@
       "losses" : 5,
       "name" : "Štěpán K.",
       "provisional" : false,
-      "rank" : 3,
+      "rank" : 5,
       "rating" : 915,
       "retired" : false,
       "seasons" : [
@@ -444,9 +456,10 @@
         0,
         0,
         1,
+        1,
         1
       ],
-      "games" : 4,
+      "games" : 5,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -463,25 +476,30 @@
         {
           "date" : "2026-12-03T13:39:21Z",
           "rating" : 1010
+        },
+        {
+          "date" : "2026-12-03T13:47:01Z",
+          "rating" : 1028
         }
       ],
       "id" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:39:21Z",
+      "lastPlayed" : "2026-12-03T13:47:01Z",
       "losses" : 2,
       "name" : "Šimon N.",
-      "provisional" : true,
-      "rating" : 1010,
+      "provisional" : false,
+      "rank" : 2,
+      "rating" : 1028,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 10,
-          "games" : 4,
+          "change" : 28,
+          "games" : 5,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 2
+      "wins" : 3
     },
     {
       "draws" : 0,
@@ -574,9 +592,10 @@
         0,
         0,
         0,
-        1
+        1,
+        0
       ],
-      "games" : 4,
+      "games" : 5,
       "history" : [
         {
           "date" : "2026-12-03T13:18:17Z",
@@ -593,20 +612,25 @@
         {
           "date" : "2026-12-03T13:38:31Z",
           "rating" : 967
+        },
+        {
+          "date" : "2026-12-03T13:47:01Z",
+          "rating" : 949
         }
       ],
       "id" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:38:31Z",
-      "losses" : 3,
+      "lastPlayed" : "2026-12-03T13:47:01Z",
+      "losses" : 4,
       "name" : "Michael T.",
-      "provisional" : true,
-      "rating" : 967,
+      "provisional" : false,
+      "rank" : 4,
+      "rating" : 949,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -33,
-          "games" : 4,
+          "change" : -51,
+          "games" : 5,
           "season" : 202612
         }
       ],
