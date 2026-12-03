@@ -49,9 +49,21 @@
       "white" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
       "whiteBefore" : 1000,
       "whiteChange" : 20
+    },
+    {
+      "black" : "336872E5-F66E-426C-86DB-B1F1D160260F",
+      "blackBefore" : 1020,
+      "blackChange" : 18,
+      "date" : "2026-12-03T13:20:10Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
+      "whiteBefore" : 980,
+      "whiteChange" : -18
     }
   ],
-  "generated" : "2026-12-03T13:19:30Z",
+  "generated" : "2026-12-03T13:20:49Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -132,32 +144,37 @@
     {
       "draws" : 0,
       "form" : [
+        1,
         1
       ],
-      "games" : 1,
+      "games" : 2,
       "history" : [
         {
           "date" : "2026-12-03T13:15:55Z",
           "rating" : 1020
+        },
+        {
+          "date" : "2026-12-03T13:20:10Z",
+          "rating" : 1038
         }
       ],
       "id" : "336872E5-F66E-426C-86DB-B1F1D160260F",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:15:55Z",
+      "lastPlayed" : "2026-12-03T13:20:10Z",
       "losses" : 0,
       "name" : "Denys H.",
       "provisional" : true,
-      "rating" : 1020,
+      "rating" : 1038,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 20,
-          "games" : 1,
+          "change" : 38,
+          "games" : 2,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 1
+      "wins" : 2
     },
     {
       "draws" : 0,
@@ -304,27 +321,32 @@
     {
       "draws" : 0,
       "form" : [
+        0,
         0
       ],
-      "games" : 1,
+      "games" : 2,
       "history" : [
         {
           "date" : "2026-12-03T13:18:17Z",
           "rating" : 980
+        },
+        {
+          "date" : "2026-12-03T13:20:10Z",
+          "rating" : 962
         }
       ],
       "id" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:18:17Z",
-      "losses" : 1,
+      "lastPlayed" : "2026-12-03T13:20:10Z",
+      "losses" : 2,
       "name" : "Michael T.",
       "provisional" : true,
-      "rating" : 980,
+      "rating" : 962,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -20,
-          "games" : 1,
+          "change" : -38,
+          "games" : 2,
           "season" : 202612
         }
       ],
