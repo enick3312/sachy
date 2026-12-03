@@ -349,9 +349,21 @@
       "white" : "03CE8E31-E5DC-4B0D-8414-D6666C868D36",
       "whiteBefore" : 936,
       "whiteChange" : 23
+    },
+    {
+      "black" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
+      "blackBefore" : 1032,
+      "blackChange" : 17,
+      "date" : "2026-12-03T14:13:45Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
+      "whiteBefore" : 973,
+      "whiteChange" : -17
     }
   ],
-  "generated" : "2026-12-03T14:10:05Z",
+  "generated" : "2026-12-03T14:16:04Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -441,9 +453,10 @@
       "form" : [
         1,
         0,
+        0,
         0
       ],
-      "games" : 3,
+      "games" : 4,
       "history" : [
         {
           "date" : "2026-12-03T13:40:50Z",
@@ -456,20 +469,24 @@
         {
           "date" : "2026-12-03T14:08:20Z",
           "rating" : 973
+        },
+        {
+          "date" : "2026-12-03T14:13:45Z",
+          "rating" : 956
         }
       ],
       "id" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:08:20Z",
-      "losses" : 2,
-      "name" : "Jun Ch.",
+      "lastPlayed" : "2026-12-03T14:13:45Z",
+      "losses" : 3,
+      "name" : "Christian J.",
       "provisional" : true,
-      "rating" : 973,
+      "rating" : 956,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -27,
-          "games" : 3,
+          "change" : -44,
+          "games" : 4,
           "season" : 202612
         }
       ],
@@ -683,12 +700,12 @@
       "draws" : 0,
       "form" : [
         1,
-        1,
         0,
         0,
-        0
+        0,
+        1
       ],
-      "games" : 8,
+      "games" : 9,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -721,26 +738,30 @@
         {
           "date" : "2026-12-03T14:08:09Z",
           "rating" : 1032
+        },
+        {
+          "date" : "2026-12-03T14:13:45Z",
+          "rating" : 1049
         }
       ],
       "id" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:08:09Z",
+      "lastPlayed" : "2026-12-03T14:13:45Z",
       "losses" : 3,
       "name" : "Martin P.",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 1032,
+      "rating" : 1049,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 32,
-          "games" : 8,
+          "change" : 49,
+          "games" : 9,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 5
+      "wins" : 6
     },
     {
       "draws" : 0,
