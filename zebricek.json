@@ -277,9 +277,21 @@
       "white" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
       "whiteBefore" : 1028,
       "whiteChange" : 14
+    },
+    {
+      "black" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
+      "blackBefore" : 1083,
+      "blackChange" : -19,
+      "date" : "2026-12-03T13:57:59Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 202612,
+      "white" : "336872E5-F66E-426C-86DB-B1F1D160260F",
+      "whiteBefore" : 1098,
+      "whiteChange" : 19
     }
   ],
-  "generated" : "2026-12-03T13:54:05Z",
+  "generated" : "2026-12-03T13:58:15Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -404,7 +416,7 @@
         1,
         1
       ],
-      "games" : 6,
+      "games" : 7,
       "history" : [
         {
           "date" : "2026-12-03T13:15:55Z",
@@ -429,26 +441,30 @@
         {
           "date" : "2026-12-03T13:48:54Z",
           "rating" : 1098
+        },
+        {
+          "date" : "2026-12-03T13:57:59Z",
+          "rating" : 1117
         }
       ],
       "id" : "336872E5-F66E-426C-86DB-B1F1D160260F",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:48:54Z",
+      "lastPlayed" : "2026-12-03T13:57:59Z",
       "losses" : 0,
       "name" : "Denys H.",
       "provisional" : false,
       "rank" : 1,
-      "rating" : 1098,
+      "rating" : 1117,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 98,
-          "games" : 6,
+          "change" : 117,
+          "games" : 7,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 6
+      "wins" : 7
     },
     {
       "draws" : 0,
@@ -589,9 +605,9 @@
         1,
         1,
         1,
-        1
+        0
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -612,21 +628,25 @@
         {
           "date" : "2026-12-03T13:51:16Z",
           "rating" : 1083
+        },
+        {
+          "date" : "2026-12-03T13:57:59Z",
+          "rating" : 1064
         }
       ],
       "id" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T13:51:16Z",
-      "losses" : 0,
+      "lastPlayed" : "2026-12-03T13:57:59Z",
+      "losses" : 1,
       "name" : "Martin P.",
       "provisional" : false,
       "rank" : 2,
-      "rating" : 1083,
+      "rating" : 1064,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 83,
-          "games" : 5,
+          "change" : 64,
+          "games" : 6,
           "season" : 202612
         }
       ],
