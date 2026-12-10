@@ -493,22 +493,46 @@
       "white" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
       "whiteBefore" : 933,
       "whiteChange" : -12
+    },
+    {
+      "black" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
+      "blackBefore" : 1019,
+      "blackChange" : 14,
+      "date" : "2026-12-10T14:10:19Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
+      "whiteBefore" : 921,
+      "whiteChange" : -14
+    },
+    {
+      "black" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
+      "blackBefore" : 1070,
+      "blackChange" : -19,
+      "date" : "2026-12-10T14:10:34Z",
+      "rated" : true,
+      "result" : "1-0",
+      "season" : 202612,
+      "white" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
+      "whiteBefore" : 1095,
+      "whiteChange" : 19
     }
   ],
-  "generated" : "2026-12-10T14:02:50Z",
+  "generated" : "2026-12-10T14:10:50Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
     {
       "draws" : 0,
       "form" : [
-        0,
         1,
         0,
+        1,
         1,
         1
       ],
-      "games" : 9,
+      "games" : 10,
       "history" : [
         {
           "date" : "2026-12-03T13:18:17Z",
@@ -545,26 +569,30 @@
         {
           "date" : "2026-12-10T13:55:08Z",
           "rating" : 1019
+        },
+        {
+          "date" : "2026-12-10T14:10:19Z",
+          "rating" : 1034
         }
       ],
       "id" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
       "inactive" : false,
-      "lastPlayed" : "2026-12-10T13:55:08Z",
+      "lastPlayed" : "2026-12-10T14:10:19Z",
       "losses" : 4,
       "name" : "Adam B.",
       "provisional" : false,
       "rank" : 4,
-      "rating" : 1019,
+      "rating" : 1034,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 19,
-          "games" : 9,
+          "change" : 34,
+          "games" : 10,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 5
+      "wins" : 6
     },
     {
       "draws" : 0,
@@ -804,11 +832,11 @@
       "form" : [
         1,
         1,
-        1,
         0,
-        1
+        1,
+        0
       ],
-      "games" : 10,
+      "games" : 11,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -849,21 +877,25 @@
         {
           "date" : "2026-12-10T13:46:22Z",
           "rating" : 1070
+        },
+        {
+          "date" : "2026-12-10T14:10:34Z",
+          "rating" : 1052
         }
       ],
       "id" : "90BDD752-655F-4038-B6FE-5AB069F40BAA",
       "inactive" : false,
-      "lastPlayed" : "2026-12-10T13:46:22Z",
-      "losses" : 3,
+      "lastPlayed" : "2026-12-10T14:10:34Z",
+      "losses" : 4,
       "name" : "Šimon N.",
       "provisional" : false,
       "rank" : 3,
-      "rating" : 1070,
+      "rating" : 1052,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 70,
-          "games" : 10,
+          "change" : 52,
+          "games" : 11,
           "season" : 202612
         }
       ],
@@ -873,13 +905,13 @@
     {
       "draws" : 0,
       "form" : [
-        0,
+        1,
         1,
         1,
         1,
         1
       ],
-      "games" : 12,
+      "games" : 13,
       "history" : [
         {
           "date" : "2026-12-03T13:15:35Z",
@@ -928,26 +960,30 @@
         {
           "date" : "2026-12-10T14:02:40Z",
           "rating" : 1095
+        },
+        {
+          "date" : "2026-12-10T14:10:34Z",
+          "rating" : 1114
         }
       ],
       "id" : "E8D5F9FC-61DF-45E6-B26D-E85DBD720646",
       "inactive" : false,
-      "lastPlayed" : "2026-12-10T14:02:40Z",
+      "lastPlayed" : "2026-12-10T14:10:34Z",
       "losses" : 3,
       "name" : "Martin P.",
       "provisional" : false,
       "rank" : 2,
-      "rating" : 1095,
+      "rating" : 1114,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 95,
-          "games" : 12,
+          "change" : 114,
+          "games" : 13,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 9
+      "wins" : 10
     },
     {
       "draws" : 0,
@@ -1086,13 +1122,13 @@
     {
       "draws" : 0,
       "form" : [
-        0,
         1,
+        0,
         0,
         0,
         0
       ],
-      "games" : 9,
+      "games" : 10,
       "history" : [
         {
           "date" : "2026-12-03T13:15:55Z",
@@ -1129,21 +1165,25 @@
         {
           "date" : "2026-12-10T14:02:40Z",
           "rating" : 921
+        },
+        {
+          "date" : "2026-12-10T14:10:19Z",
+          "rating" : 907
         }
       ],
       "id" : "492A5E39-F228-41C6-8FD9-D1394DAFF578",
       "inactive" : false,
-      "lastPlayed" : "2026-12-10T14:02:40Z",
-      "losses" : 7,
+      "lastPlayed" : "2026-12-10T14:10:19Z",
+      "losses" : 8,
       "name" : "Ondřej V.",
       "provisional" : false,
       "rank" : 8,
-      "rating" : 921,
+      "rating" : 907,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -79,
-          "games" : 9,
+          "change" : -93,
+          "games" : 10,
           "season" : 202612
         }
       ],
