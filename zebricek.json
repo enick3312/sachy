@@ -469,9 +469,21 @@
       "white" : "BA5CFAB5-C25B-4B6C-B7F3-C3B2B24D112B",
       "whiteBefore" : 988,
       "whiteChange" : -16
+    },
+    {
+      "black" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
+      "blackBefore" : 1001,
+      "blackChange" : 18,
+      "date" : "2026-12-10T13:55:08Z",
+      "rated" : true,
+      "result" : "0-1",
+      "season" : 202612,
+      "white" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
+      "whiteBefore" : 972,
+      "whiteChange" : -18
     }
   ],
-  "generated" : "2026-12-10T13:47:31Z",
+  "generated" : "2026-12-10T13:55:28Z",
   "location" : "",
   "name" : "Šachy ZŠ Stříbrnická",
   "players" : [
@@ -479,12 +491,12 @@
       "draws" : 0,
       "form" : [
         0,
-        0,
         1,
         0,
+        1,
         1
       ],
-      "games" : 8,
+      "games" : 9,
       "history" : [
         {
           "date" : "2026-12-03T13:18:17Z",
@@ -517,26 +529,30 @@
         {
           "date" : "2026-12-03T14:24:00Z",
           "rating" : 1001
+        },
+        {
+          "date" : "2026-12-10T13:55:08Z",
+          "rating" : 1019
         }
       ],
       "id" : "883D8AA7-CB31-4053-9E12-EB567E3E22C6",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:24:00Z",
+      "lastPlayed" : "2026-12-10T13:55:08Z",
       "losses" : 4,
       "name" : "Adam B.",
       "provisional" : false,
       "rank" : 4,
-      "rating" : 1001,
+      "rating" : 1019,
       "retired" : false,
       "seasons" : [
         {
-          "change" : 1,
-          "games" : 8,
+          "change" : 19,
+          "games" : 9,
           "season" : 202612
         }
       ],
       "startRating" : 1000,
-      "wins" : 4
+      "wins" : 5
     },
     {
       "draws" : 0,
@@ -563,13 +579,13 @@
     {
       "draws" : 0,
       "form" : [
+        0,
+        0,
+        0,
         1,
-        0,
-        0,
-        0,
-        1
+        0
       ],
-      "games" : 5,
+      "games" : 6,
       "history" : [
         {
           "date" : "2026-12-03T13:40:50Z",
@@ -590,21 +606,25 @@
         {
           "date" : "2026-12-03T14:26:29Z",
           "rating" : 972
+        },
+        {
+          "date" : "2026-12-10T13:55:08Z",
+          "rating" : 954
         }
       ],
       "id" : "529A222C-6E3B-4694-BF0D-47CFBA7DD909",
       "inactive" : false,
-      "lastPlayed" : "2026-12-03T14:26:29Z",
-      "losses" : 3,
+      "lastPlayed" : "2026-12-10T13:55:08Z",
+      "losses" : 4,
       "name" : "Christian J.",
       "provisional" : false,
-      "rank" : 5,
-      "rating" : 972,
+      "rank" : 6,
+      "rating" : 954,
       "retired" : false,
       "seasons" : [
         {
-          "change" : -28,
-          "games" : 5,
+          "change" : -46,
+          "games" : 6,
           "season" : 202612
         }
       ],
